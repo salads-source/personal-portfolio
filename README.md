@@ -39,6 +39,10 @@ corepack pnpm build
 
 The app uses `output: "export"` in `next.config.mjs`, so production output is written to `out/` as static files. It avoids Vercel-specific APIs and server-only features.
 
+## Production deployment
+
+Merge a passing PR into `master` to publish to [ronquah.com](https://ronquah.com). Follow the **CI** run in GitHub Actions through **deploy**. PRs and manual builds never publish. See the [deployment guide](docs/static-deployment.md) for checks, retries and rollback.
+
 ## Cloudflare Pages
 
 - Framework preset: `Next.js` or `None`
