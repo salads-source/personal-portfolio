@@ -22,7 +22,12 @@ sed -n '4p' "$requests" | grep -qF 's3 cp out/index.html s3://test-site/index.ht
 sed -n '5p' "$requests" | grep -qF 'cloudfront create-invalidation --distribution-id test-distribution --paths /*'
 sed -n '6p' "$requests" | grep -qF 'cloudfront wait invalidation-completed --distribution-id test-distribution --id test-id'
 
-# If asset upload fails, the homepage and CloudFront must stay untouched.
+# If the hashed asset upload fails, no later requests may run.
+: > "$requests"
+if fail_on=out/_next/static/ bash .github/scripts/deploy.sh; then exit 1; fi
+[[ $(wc -l < "$requests") -eq 1 ]]
+
+# If the mutable file upload fails, the homepage and CloudFront must stay untouched.
 : > "$requests"
 if fail_on=out/ bash .github/scripts/deploy.sh; then exit 1; fi
 [[ $(wc -l < "$requests") -eq 2 ]]
