@@ -42,34 +42,3 @@ The app uses `output: "export"` in `next.config.mjs`, so production output is wr
 ## Production deployment
 
 Merge a passing PR into `master` to publish to [ronquah.com](https://ronquah.com). Follow the **CI** run in GitHub Actions through **deploy**. PRs and manual builds never publish. See the [deployment guide](docs/static-deployment.md) for checks, retries and rollback.
-
-## Cloudflare Pages
-
-- Framework preset: `Next.js` or `None`
-- Build command: `corepack pnpm install && corepack pnpm build`
-- Output directory: `out`
-- Node version: `22`
-
-## AWS Amplify
-
-Use static hosting with this build shape:
-
-```yaml
-version: 1
-frontend:
-  phases:
-    preBuild:
-      commands:
-        - corepack enable
-        - corepack pnpm install
-    build:
-      commands:
-        - corepack pnpm build
-  artifacts:
-    baseDirectory: out
-    files:
-      - "**/*"
-  cache:
-    paths:
-      - node_modules/**/*
-```
