@@ -21,11 +21,15 @@ The source in `components/black-hole-shader.ts` reconstructs the Abyss lensing, 
 
 `components/reference-postfx.tsx` applies the shared URL's ordered stack: a black/red/gray/white gradient at 0.7 strength, scanlines at 0.3 / 300, curvature at 0.5, vignette at 0.4 / 0.7, then brightness +0.1 and contrast 1.2. Curvature is a separate render pass so it warps the rendered characters. The source scene and this stack were absent from the pasted export.
 
-The four project diagrams have distinct CSS animations and a shared pause/play button; they stop when off-screen, when the tab is hidden, or when reduced motion is requested.
+Use the hero's pause control to stop the animation. Devices without WebGL2 receive a static CSS black-hole fallback. Light mode uses an inverted scene.
 
-Playwright is installed as a development dependency for browser verification. Install its browser with `corepack pnpm exec playwright install chromium` if needed.
+## Interactive projects
 
-Use the hero's pause control to stop the animation. Reduced-motion preferences, off-screen visibility, and hidden tabs stop continuous rendering. Devices without WebGL2 receive a static CSS black-hole fallback. Light mode uses an inverted scene. Both themes keep the portfolio content readable outside the canvas.
+The [Voyager gallery](https://openai.com/index/voyager/) inspired the layout. The four original Canvas 2D illustrations in `components/project-art.ts` use simulated data. Move the pointer across a tile to preview it. Open it to drag the drawing or use the slider with the arrow keys. Escape returns focus to the tile.
+
+The gallery shares one playback setting. Animations stop off-screen, in hidden tabs and when reduced motion is requested. Manual controls remain available.
+
+Playwright is installed as a development dependency for browser verification. Install its browser with `corepack pnpm exec playwright install chromium` if needed. After a production build, run `node tests/gallery.mjs` to check the exported files without a server. Screenshots go to `output/playwright/`.
 
 ## Production Build
 
