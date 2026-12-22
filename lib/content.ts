@@ -14,17 +14,16 @@ export const profile = {
   name: "Ron Quah",
   initials: "RQ",
   role: "Software Engineer",
-  headline: "Agent platforms, data infrastructure, and reliable software systems.",
+  headline: "I study computer science at NUS and have interned at Google, Shopee and Binance.",
   location: "Singapore",
   email: "e1156664@u.nus.edu",
   phone: "+65 9100 7628",
-  linkedin: "http://www.linkedin.com/in/ron-quah-950922262",
+  linkedin: "https://www.linkedin.com/in/ron-quah-950922262",
   github: "https://github.com/salads-source",
   cvPath: "/Ron_Quah_Tech_Resume.pdf"
 };
 
 export const navItems = [
-  { label: "About", href: "#about" },
   { label: "Experience", href: "#experience" },
   { label: "Projects", href: "#projects" },
   { label: "Skills", href: "#skills" },
@@ -49,11 +48,7 @@ export const experience = [
     location: "Singapore",
     date: "May 2026 - August 2026",
     stack: ["Python", "RPC", "Agent Development Kit"],
-    bullets: [
-      "Architected and implemented a multi-agent orchestration platform using Agent Development Kit to automate documentation maintenance across large-scale codebases, reducing engineer effort by 60% through agent-generated pull requests requiring human review.",
-      "Extended Agent Development Kit with custom agent tool wrappers over internal services, making reusable secure agent tooling available to 80+ engineering teams.",
-      "Designed an agent evaluation framework using autoraters, golden datasets, deterministic trajectory matching, and LLM-as-a-judge evaluation to validate safe tool execution and semantic correctness."
-    ]
+    bullets: ["Built agents that draft documentation updates for human review, cutting engineering effort by 60%."]
   },
   {
     company: "Shopee",
@@ -61,11 +56,7 @@ export const experience = [
     location: "Singapore",
     date: "December 2025 - April 2026",
     stack: ["Spring", "Kafka", "Redis", "Grafana", "ClickHouse", "Kubernetes"],
-    bullets: [
-      "Designed and implemented a distributed log storage pipeline using Kafka and ClickHouse, mapping Kafka partitions to ClickHouse shards, configuring ReplicatedMergeTree replicas, and defining partition and sort keys for efficient time-range queries supporting 1M+ task instances daily.",
-      "Improved data quality service reliability by instrumenting Grafana JVM and workload monitoring and tuning thread pools, queue capacity, and concurrency limits, reducing memory usage by 30%.",
-      "Built a centralised self-service dashboard for configuring Spark and Presto data-quality compute resources with ownership-based access control and workload settings for CPU, memory, and concurrency."
-    ]
+    bullets: ["Built a Kafka and ClickHouse pipeline for logs from over 1 million task instances a day. Cut memory use in the data quality service by 30%."]
   },
   {
     company: "Binance",
@@ -73,10 +64,7 @@ export const experience = [
     location: "Singapore",
     date: "May 2025 - November 2025",
     stack: ["Spring", "MySQL", "Kafka", "Redis", "TestNG"],
-    bullets: [
-      "Designed and implemented a scalable Spring Boot microservice for a multi-stage document verification pipeline, orchestrating OCR extraction and LLM-based compliance checks with RAG-driven jurisdiction rules to generate explainable pass/fail previews and reduce manual review time by 40%.",
-      "Engineered a fault-tolerant Kafka fallback mechanism using Redis as temporary persistence during broker unavailability and ZooKeeper leader re-election, enabling reliable recovery and reprocessing after cluster stabilisation."
-    ]
+    bullets: ["Built a document verification service that cut manual review time by 40%."]
   },
   {
     company: "Reform DAO",
@@ -84,10 +72,7 @@ export const experience = [
     location: "Remote",
     date: "November 2024 - May 2025",
     stack: ["React", "Express.js", "Tailwind", "JavaScript", "TanStack Query", "TanStack Table"],
-    bullets: [
-      "Built full-stack airdrop features connecting React interfaces with Express.js APIs for peak usage of up to 3,000 users.",
-      "Architected data-driven dashboards with TanStack Query caching and TanStack Table presentation for responsive frontend data handling."
-    ]
+    bullets: ["Built airdrop features for up to 3,000 users with React and Express.js."]
   },
   {
     company: "Classpoint",
@@ -95,49 +80,45 @@ export const experience = [
     location: "Singapore",
     date: "July 2024 - September 2024",
     stack: ["React", "Next.js", "Tailwind", "JavaScript"],
-    bullets: [
-      "Architected responsive React and Next.js interfaces with reusable component hierarchies and Tailwind-based design systems.",
-      "Delivered 10+ production pages in partnership with product and backend teams.",
-      "Reduced initial bundle pressure through dynamic imports, lazy loading, and code splitting."
-    ]
+    bullets: ["Shipped 10+ pages in React and Next.js and reduced the initial bundle size with lazy loading."]
   },
 ];
 
 export const projects = [
   {
-    title: "Distributed Log Storage Pipeline",
+    title: "Distributed log storage",
     context: "Shopee Data Platform",
-    description:
-      "Kafka and ClickHouse ingestion system with ReplicatedMergeTree, partitioning, sharding, and replication for high-volume task logs.",
-    impact: "Supported log ingestion for 1M+ task instances daily.",
+    description: "I mapped Kafka partitions to ClickHouse shards and chose sort keys for time-range queries.",
+    impact: "The pipeline handled logs from over a million task instances a day.",
     icon: Database,
+    control: { label: "Layer spacing", start: 0.88, steps: 100 },
     visual: "log-pipeline"
   },
   {
-    title: "Agent Documentation Orchestration",
-    context: "Google Software Engineering",
-    description:
-      "Multi-agent platform using Agent Development Kit, internal service wrappers, pull-request workflows, and evaluation datasets to automate documentation maintenance.",
-    impact: "Reduced engineer effort by 60% and served 80+ engineering teams.",
+    title: "Documentation agents",
+    context: "Google",
+    description: "I tested how agents used internal tools and checked their proposed edits against reference examples.",
+    impact: "I also made internal tools available to agents across 80+ engineering teams.",
     icon: BrainCircuit,
+    control: { label: "Route", start: 0.25, steps: 4 },
     visual: "agent-orchestration"
   },
   {
-    title: "KYC Document Verification Service",
+    title: "Document verification",
     context: "Binance Global KYC",
-    description:
-      "Spring Boot microservice coordinating OCR extraction, LLM compliance checks, Redis-backed Kafka recovery, and RAG-driven jurisdiction rules.",
-    impact: "Reduced manual compliance review time by 40%.",
+    description: "I used Redis to hold records during Kafka outages so the service could replay them after recovery.",
+    impact: "The service combined OCR with local compliance rules and cut manual review time by 40%.",
     icon: ShieldCheck,
+    control: { label: "Character", start: 0, steps: 2 },
     visual: "kyc-pipeline"
   },
   {
-    title: "Data Quality Control Dashboard",
+    title: "Data quality dashboard",
     context: "Shopee Data Platform",
-    description:
-      "Self-service dashboard for Spark and Presto compute settings with ownership-based access control, workload governance, and resource configuration.",
-    impact: "Made CPU, memory, and concurrency controls visible to authorised owners.",
+    description: "I built a dashboard for setting CPU, memory and concurrency limits on Spark and Presto workloads.",
+    impact: "The dashboard checked ownership before allowing changes.",
     icon: Cloud,
+    control: { label: "Rotation", start: 0.5, steps: 100 },
     visual: "data-quality"
   }
 ] as const;
@@ -146,17 +127,17 @@ export const skillGroups = [
   {
     label: "Languages",
     icon: Code2,
-    items: ["Python", "JavaScript", "Java", "Golang", "TypeScript", "HTML/CSS", "SQL (PostgreSQL, MySQL)", "MongoDB", "ClickHouse"]
+    items: ["Python", "JavaScript", "Java", "Go", "TypeScript", "HTML/CSS", "SQL"]
   },
   {
     label: "Frameworks",
     icon: Layers3,
-    items: ["React", "Next.js", "Spring Boot", "Express.js", "TensorFlow", "PyTorch", "Spark"]
+    items: ["React", "Next.js", "Spring Boot", "Express.js", "TensorFlow", "PyTorch"]
   },
   {
     label: "Data & Infra",
     icon: Network,
-    items: ["Apache Kafka", "Apache Spark", "Redis", "Firebase", "ClickHouse", "Grafana", "GCP", "AWS"]
+    items: ["Apache Kafka", "Apache Spark", "Redis", "Firebase", "PostgreSQL", "MySQL", "MongoDB", "ClickHouse", "Grafana", "GCP", "AWS"]
   },
   {
     label: "Developer Tools",

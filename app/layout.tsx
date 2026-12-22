@@ -1,13 +1,14 @@
 import type { Metadata, Viewport } from "next";
 import "./globals.css";
 import "./orbital.css";
+import "./gallery.css";
 import { ThemeProvider } from "@/components/theme-provider";
 import { profile } from "@/lib/content";
 
 export const metadata: Metadata = {
   title: `${profile.name} | Software Engineer`,
-  description:
-    "Portfolio of Ron Quah, a Singapore-based software engineer building backend, data platform, compliance, frontend, and machine learning systems.",
+  description: `${profile.name}, software engineer in ${profile.location}. ${profile.headline}`,
+  icons: { icon: "/favicon.svg" },
   keywords: [
     "Ron Quah",
     "Software Engineer",
@@ -23,8 +24,7 @@ export const metadata: Metadata = {
   creator: profile.name,
   openGraph: {
     title: `${profile.name} | Software Engineer`,
-    description:
-      "Backend, data platform, compliance, and ML systems with production-grade discipline.",
+    description: `${profile.name}, software engineer in ${profile.location}. ${profile.headline}`,
     type: "website",
     locale: "en_SG"
   },
