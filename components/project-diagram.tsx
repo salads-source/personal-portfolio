@@ -13,6 +13,7 @@ type DiagramProps = {
 
 export function ProjectDiagram({ type, running, position, onPosition }: DiagramProps) {
   const canvas = useRef<HTMLCanvasElement>(null);
+  const touchStart = useRef<{ x: number; y: number } | null>(null);
   const time = useRef(0);
   const value = useRef(position);
   const { resolvedTheme } = useTheme();
@@ -59,20 +60,49 @@ export function ProjectDiagram({ type, running, position, onPosition }: DiagramP
     };
   }, [type, running, resolvedTheme]);
 
+  function setFromPointer(event: React.PointerEvent<HTMLCanvasElement>) {
+    const bounds = event.currentTarget.getBoundingClientRect();
+    onPosition?.(Math.max(0, Math.min(1, (event.clientX - bounds.left) / bounds.width)));
+  }
+
   return (
     <canvas
       className="project-art"
       ref={canvas}
       aria-hidden="true"
       onPointerDown={event => {
-        if (!onPosition) return;
+        if (!onPosition || !event.isPrimary) return;
         event.currentTarget.setPointerCapture(event.pointerId);
-        onPosition(event.nativeEvent.offsetX / event.currentTarget.clientWidth);
+        if (event.pointerType === "touch") {
+          touchStart.current = { x: event.clientX, y: event.clientY };
+        } else {
+          setFromPointer(event);
+        }
       }}
       onPointerMove={event => {
-        if (!onPosition || !event.currentTarget.hasPointerCapture(event.pointerId)) return;
-        const bounds = event.currentTarget.getBoundingClientRect();
-        onPosition(Math.max(0, Math.min(1, (event.clientX - bounds.left) / bounds.width)));
+        if (!onPosition || !event.isPrimary || !event.currentTarget.hasPointerCapture(event.pointerId)) return;
+        const start = touchStart.current;
+        if (start) {
+          // Leave vertical swipes to the browser before committing to a drag.
+          const dx = Math.abs(event.clientX - start.x);
+          const dy = Math.abs(event.clientY - start.y);
+          if (Math.max(dx, dy) < 8) return;
+          touchStart.current = null;
+          if (dy >= dx) {
+            event.currentTarget.releasePointerCapture(event.pointerId);
+            return;
+          }
+        }
+        setFromPointer(event);
+      }}
+      onPointerUp={event => {
+        if (event.isPrimary && touchStart.current) {
+          touchStart.current = null;
+          setFromPointer(event);
+        }
+      }}
+      onLostPointerCapture={event => {
+        if (event.isPrimary) touchStart.current = null;
       }}
     />
   );

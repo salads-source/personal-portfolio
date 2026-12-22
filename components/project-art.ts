@@ -4,8 +4,8 @@ export type Visual = (typeof projects)[number]["visual"];
 type Point = [number, number];
 
 // All four drawings use a 480 × 280 coordinate system, including the enlarged view.
-const darkInk = { paper: "#070b0b", mint: "#95e6dc", shade: "#489bac", hot: "#d7fb89" };
-const lightInk = { paper: "#f2f3ed", mint: "#085e60", shade: "#217d88", hot: "#607d04" };
+const darkInk = { mint: "#95e6dc", shade: "#489bac", hot: "#d7fb89" };
+const lightInk = { mint: "#085e60", shade: "#217d88", hot: "#607d04" };
 
 function pen(ctx: CanvasRenderingContext2D, dark: boolean) {
   const ink = dark ? darkInk : lightInk;
@@ -30,17 +30,20 @@ function pen(ctx: CanvasRenderingContext2D, dark: boolean) {
     ctx.globalAlpha = alpha;
     ctx.fill();
   }
-  function solid(color = ink.paper) {
-    ctx.fillStyle = color;
+  // Erase hidden geometry so the tile background shows through even as it transitions.
+  function erasePath() {
+    ctx.save();
+    ctx.globalCompositeOperation = "destination-out";
     ctx.globalAlpha = 1;
     ctx.fill();
+    ctx.restore();
   }
-  return { ctx, ...ink, line, rect, dot, solid };
+  return { ctx, ...ink, line, rect, dot, erasePath };
 }
 type Pen = ReturnType<typeof pen>;
 
 function storage(p: Pen, t: number, position: number) {
-  const { ctx, line, rect, mint, shade, hot, solid } = p;
+  const { ctx, line, rect, mint, shade, hot, erasePath } = p;
   const gap = 12 + position * 54;
   const iso = (x: number, y: number, z: number): Point => [240 + (x - y) * 5, z + (x + y) * 2.2];
   const corners = (n: number, z: number) => [
@@ -62,7 +65,7 @@ function storage(p: Pen, t: number, position: number) {
     }
     line(corners(n, z + depth), mint, 0.8);
     line(corners(n, z));
-    solid();
+    erasePath();
     ctx.save();
     ctx.clip();
     rect(90, z - 60, 300, 120, shade, 0.13);
@@ -95,7 +98,7 @@ function storage(p: Pen, t: number, position: number) {
 }
 
 function agents(p: Pen, t: number, position: number) {
-  const { ctx, mint, shade, hot, line, rect, dot, solid } = p;
+  const { ctx, mint, shade, hot, line, rect, dot, erasePath } = p;
   const route = Math.round(position * 4);
   for (let i = 0; i < 5; i++) {
     const y = 40 + i * 50;
@@ -123,7 +126,7 @@ function agents(p: Pen, t: number, position: number) {
           ctx.lineDashOffset = 0;
         }
       }
-      rect(x - 9, y - 9, 18, 18, p.paper);
+      ctx.clearRect(x - 9, y - 9, 18, 18);
       line([[x - 9, y - 9], [x + 9, y - 9], [x + 9, y + 9], [x - 9, y + 9], [x - 9, y - 9]], color);
       for (let k = 0; k < 9; k++) rect(x - 5.5 + k % 3 * 4, y - 5.5 + Math.floor(k / 3) * 4, 3, 3, color, active ? 1 : 0.52);
     }
@@ -137,7 +140,7 @@ function agents(p: Pen, t: number, position: number) {
   // Meridians and a rotating screen of dots give the central node depth.
   ctx.beginPath();
   ctx.arc(240, 140, 58, 0, Math.PI * 2);
-  solid();
+  erasePath();
   ctx.save();
   ctx.translate(240, 140);
   ctx.rotate(-0.35);

@@ -113,36 +113,38 @@ export function ProjectGallery() {
         }}
       >
         {selected && (
-          <div className="project-detail">
+          <>
             <button type="button" className="project-close" aria-label="Close project" onClick={closeProject} />
-            <div className="project-demo">
-              <ProjectDiagram type={selected.visual} running={running} position={position} onPosition={update} />
-              <div className="project-controls">
-                <label>
-                  {selected.control.label}
-                  <input
-                    type="range"
-                    min="0"
-                    max={selected.control.steps}
-                    value={step}
-                    aria-valuetext={
-                      selected.visual === "kyc-pipeline" ? "RON"[step] :
-                      selected.visual === "agent-orchestration" ? `Route ${step + 1} of 5` :
-                      `${step}%`
-                    }
-                    onChange={event => update(event.target.valueAsNumber / selected.control.steps)}
-                  />
-                </label>
-                {playback}
+            <div className="project-detail">
+              <div className="project-demo">
+                <ProjectDiagram type={selected.visual} running={running} position={position} onPosition={update} />
+                <div className="project-controls">
+                  <label>
+                    {selected.control.label}
+                    <input
+                      type="range"
+                      min="0"
+                      max={selected.control.steps}
+                      value={step}
+                      aria-valuetext={
+                        selected.visual === "kyc-pipeline" ? "RON"[step] :
+                        selected.visual === "agent-orchestration" ? `Route ${step + 1} of 5` :
+                        `${step}%`
+                      }
+                      onChange={event => update(event.target.valueAsNumber / selected.control.steps)}
+                    />
+                  </label>
+                  {playback}
+                </div>
+              </div>
+              <div className="project-notes">
+                <p>{selected.context}</p>
+                <h2 id="project-heading">{selected.title}</h2>
+                <p>{selected.description}</p>
+                <p>{selected.impact}</p>
               </div>
             </div>
-            <div className="project-notes">
-              <p>{selected.context}</p>
-              <h2 id="project-heading">{selected.title}</h2>
-              <p>{selected.description}</p>
-              <p>{selected.impact}</p>
-            </div>
-          </div>
+          </>
         )}
       </dialog>
     </>
